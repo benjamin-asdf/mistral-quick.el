@@ -1,0 +1,53 @@
+* mistral-quick.el
+
+A concise, self-contained Emacs package for interacting with the Mistral AI API. It captures your current buffer context and streams the response into a dedicated output buffer.
+
+** Features
+
+- *Context-aware*: Sends the current buffer (or active region) as context.
+- *Streaming*: Real-time response generation using `curl`.
+- *Simple*: No complex dependencies or setup required.
+- *Flexible*: Customizable model selection and prompt injection.
+
+** Installation
+
+Clone the repository and add it to your load path:
+
+#+begin_src elisp
+(add-to-list 'load-path "/path/to/mistral-quick.el")
+(require 'mistral-quick)
+#+end_src
+
+** Configuration
+
+*** API Key
+
+You must provide a valid Mistral API key. You can set this via the `MISTRAL_API_KEY` environment variable or by customizing `mistral-quick-api-key`.
+
+#+begin_src elisp
+;; Option 1: Set environment variable (recommended)
+(setenv "MISTRAL_API_KEY" "your-api-key-here")
+
+;; Option 2: Set variable directly
+(setq mistral-quick-api-key (lambda () "your-api-key-here"))
+#+end_src
+
+*** Model Selection
+
+The default model is `ministral-3b-2512`. You can customize this:
+
+#+begin_src elisp
+(setq mistral-quick-model "mistral-large-latest")
+#+end_src
+
+** Usage
+
+*** `M-x mistral-quick-chat`
+
+This is the main entry point.
+
+1.  Open a buffer containing the code or text you want to discuss.
+2.  Run `M-x mistral-quick-chat`.
+3.  (Optional) Call with a prefix argument (`C-u M-x mistral-quick-chat`) to provide an additional specific prompt/instruction.
+
+ The response will stream into a buffer named `*mistral-<timestamp>*`.
